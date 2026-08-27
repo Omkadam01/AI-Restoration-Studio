@@ -94,11 +94,11 @@ Evaluate against an explicitly supplied ground-truth directory:
 python Evaluation\inference.py --input test_inputs --ground-truth test_gt --mode denoise
 ```
 
-Outputs are written as PNG images together with `per_image_metrics.csv` and `summary.json`. PSNR, SSIM, MAE, MSE, and RMSE are calculated only when matching ground truth is supplied.
+Output are written as PNG images together with `per_image_metrics.csv` and `summary.json`. PSNR, SSIM, MAE, MSE, and RMSE are calculated only when matching ground truth is supplied.
 
 ## Desktop application
 
-Run from source with `python Apppp.py`, or launch `App/AI_Restoration_Studio.exe`. The application implements the fixed `Restormer -> EDSR x2` workflow. The included executable is unsigned; Windows may display a SmartScreen warning after downloading it.
+Run from source with `python "App\Source Code\app.py"`. No verified standalone executable was available in the cleaned project, so `App/EXE/` is intentionally empty. The application implements the fixed `Restormer -> EDSR x2` workflow.
 
 ## Models
 
@@ -108,8 +108,8 @@ The deployed models are Restormer for same-resolution restoration and EDSR for 2
 
 ## Documentation
 
-- [`Documentation/Final_Project_Report.pdf`](Documentation/Final_Project_Report.pdf)
-- [`Documentation/AI_Restoration_Studio_Project_Presentation.pptx`](Documentation/AI_Restoration_Studio_Project_Presentation.pptx)
+- [`Documentation/Comprehensive_Document/Final_Project_Report.pdf`](Documentation/Comprehensive_Document/Final_Project_Report.pdf)
+- [`Documentation/PPT/AI_Restoration_Studio_Project_Presentation.pptx`](Documentation/PPT/AI_Restoration_Studio_Project_Presentation.pptx)
 - [`BRANDING_AUDIT.md`](BRANDING_AUDIT.md)
 
 ## Large files and release readiness

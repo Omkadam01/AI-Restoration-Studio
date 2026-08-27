@@ -1,4 +1,4 @@
-# Evaluation Outputs
+# Evaluation Output
 
 This directory contains retained evidence from the available model experiments.
 
@@ -8,7 +8,7 @@ Model-specific folders contain the available final metrics, per-image metrics, t
 
 These files are intended for reproducibility and review. Metrics across independently authored notebooks should be interpreted carefully unless their preprocessing, crop policy, border handling, SSIM implementation, and inference protocol have been harmonized.
 
-## Test_Outputs
+## Test_Output
 
 The folder contains representative model-labelled test comparison figures. Filenames identify the model that generated each result. These outputs support qualitative inspection of semiconductor edges, textures, noise suppression, and possible hallucinated detail.
 

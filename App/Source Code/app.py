@@ -135,11 +135,11 @@ class ModelPipeline:
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         self.restormer_path = self._find_checkpoint(
             ("Restormer_weights.pth", "best_restormer.pth", "best_restormer.zip", "best_restormer (2).zip"),
-            Path(__file__).resolve().parent.parent / "Models" / "Final_Selected_Models" / "Restormer" / "Restormer_weights.pth",
+            Path(__file__).resolve().parents[2] / "Models" / "Final_Selected_Models" / "Restormer" / "Restormer_weights.pth",
         )
         self.edsr_path = self._find_checkpoint(
             ("EDSR_weights.pth", "best_edsr.pth", "best_edsr.zip"),
-            Path(__file__).resolve().parent.parent / "Models" / "Final_Selected_Models" / "EDSR" / "EDSR_weights.pth",
+            Path(__file__).resolve().parents[2] / "Models" / "Final_Selected_Models" / "EDSR" / "EDSR_weights.pth",
         )
         self.restormer = self._load(Restormer(), self.restormer_path)
         self.edsr = self._load(EDSR(), self.edsr_path)
@@ -147,7 +147,7 @@ class ModelPipeline:
     @staticmethod
     def _find_checkpoint(names: tuple[str, ...], supplied_path: Path) -> Path:
         script_dir = Path(__file__).resolve().parent
-        repo_root = script_dir.parent
+        repo_root = script_dir.parents[1]
         search_dirs = (
             script_dir,
             script_dir / "weights",

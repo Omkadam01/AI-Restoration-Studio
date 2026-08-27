@@ -22,7 +22,7 @@ The multi-gigabyte dataset archives are intentionally not stored in this GitHub 
 - Clean HR resolution: 1024x768.
 - Degraded input resolution: 1024x768.
 - Split: 2,910 train, 831 validation, and 417 test images.
-- Documented degradation families: linewidth/CD bias, corner rounding, beam astigmatism, barrel distortion, pincushion distortion, vignetting, gamma adjustment, charging streaks, speckle noise, salt-and-pepper noise, and Gaussian noise.
+- Documentationed degradation families: linewidth/CD bias, corner rounding, beam astigmatism, barrel distortion, pincushion distortion, vignetting, gamma adjustment, charging streaks, speckle noise, salt-and-pepper noise, and Gaussian noise.
 
 Both datasets use the same deterministic source-level split identities. See `Dataset_Audit_Report.pdf` for the retained integrity, geometry, degradation, and training-readiness audit.
 

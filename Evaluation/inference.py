@@ -195,7 +195,7 @@ def reference_metrics(output: Image.Image, ground_truth: Image.Image) -> dict[st
     prediction = np.asarray(output.convert("L"), dtype=np.float64) / 255.0
     reference = np.asarray(ground_truth.convert("L"), dtype=np.float64) / 255.0
     if prediction.shape != reference.shape:
-        raise ValueError(f"Output/GT shape mismatch: {prediction.shape} vs {reference.shape}")
+        raise ValueError(f"Outputs/GT shape mismatch: {prediction.shape} vs {reference.shape}")
     error = prediction - reference
     mse = float(np.mean(error**2))
     mae = float(np.mean(np.abs(error)))
