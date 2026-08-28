@@ -50,3 +50,6 @@ venv.bak/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Dataset
+Dataset/SEMICON v2 Dual Dataset.zip
