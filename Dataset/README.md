@@ -6,9 +6,9 @@ The **AI Restoration Studio Dual Restoration Dataset** supports supervised image
 
 ## Dataset download
 
-**Google Drive:** [https://drive.google.com/file/d/1l88Kwbt7NwBfuKtLiazW4QC5Yq59tPTm/view?usp=sharing](https://drive.google.com/file/d/1l88Kwbt7NwBfuKtLiazW4QC5Yq59tPTm/view?usp=sharing)
+**Kaggle Dataset:** [https://www.kaggle.com/datasets/omkadam05/semicon-v2-dual-dataset](https://www.kaggle.com/datasets/omkadam05/semicon-v2-dual-dataset)
 
-> Due to GitHub storage limitations, the complete dataset is distributed externally. Download the full dataset using the Google Drive link above.
+> Due to GitHub storage limitations, the complete dataset is distributed externally. Download the full dataset using the Kaggle link above.
 
 The approximately 7 GB ZIP is a local distribution artifact and must not be committed to the public repository. Extract downloaded data outside the repository or inside a locally ignored working directory.
 
