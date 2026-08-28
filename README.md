@@ -48,9 +48,9 @@ The retained dataset documentation records 4,158 paired source images with a sha
 
 ### Dataset download
 
-**Google Drive:** [https://drive.google.com/file/d/1l88Kwbt7NwBfuKtLiazW4QC5Yq59tPTm/view?usp=sharing](https://drive.google.com/file/d/1l88Kwbt7NwBfuKtLiazW4QC5Yq59tPTm/view?usp=sharing)
+**Kaggle Dataset:** [https://www.kaggle.com/datasets/omkadam05/semicon-v2-dual-dataset](https://www.kaggle.com/datasets/omkadam05/semicon-v2-dual-dataset)
 
-> Due to GitHub storage limitations, the complete dataset is distributed externally. Download the full dataset using the Google Drive link above. Do not commit the approximately 7 GB dataset ZIP.
+> Due to GitHub storage limitations, the complete dataset is distributed externally. Download the full dataset using the Kaggle link above. Do not commit the approximately 7 GB dataset ZIP.
 
 See the [Dataset guide](Dataset/README.md) and [dataset audit documentation](Dataset/Report/README.md).
 
