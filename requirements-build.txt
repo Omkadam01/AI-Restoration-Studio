@@ -1,0 +1,8 @@
+# AI Restoration Studio v2.0 — Windows packaging dependencies
+# Install alongside runtime dependencies in a clean Python 3.10 x64 environment:
+#   python -m pip install -r requirements.txt -r requirements-build.txt
+#
+# Inno Setup 6 is a separate Windows application (not installed via pip).
+
+pyinstaller>=6.10,<7.0
+pyinstaller-hooks-contrib>=2024.8
