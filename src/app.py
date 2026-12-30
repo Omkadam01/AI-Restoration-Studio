@@ -3079,9 +3079,14 @@ CHECKPOINT_MODELS = {'mirnet_v2': MIRNet_v2_Model, 'mprnet': MPRNet_Model, 'nafn
 
 def identify_model(path):
 
+    try:
+        rel_path = path.resolve().relative_to(MODELS_DIR.resolve())
+    except ValueError:
+        rel_path = path
+
     parts = [
         p.lower()
-        for p in path.parts
+        for p in rel_path.parts
     ]
 
     name = path.stem.lower()
