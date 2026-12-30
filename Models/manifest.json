@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "project": "AI Restoration Studio v2.0",
+  "release_tag_target": "v2.0.0",
+  "upstream_asset_source": "https://github.com/ArviZuko/Inspector-AI-Industrial-Defect-Detection-and-Restoration/releases/tag/project-assets-v1",
+  "authorization_status": "pending_confirmation_for_public_redistribution",
+  "archives": [
+    {
+      "filename": "model-weights-01.zip",
+      "size_bytes": 1389784168,
+      "sha256": "864e220644c7e8ab1b18fd986df54db681a8b24c221deabc9947511c6fc0da97",
+      "file_count_documented": 31,
+      "url": "https://github.com/ArviZuko/Inspector-AI-Industrial-Defect-Detection-and-Restoration/releases/download/project-assets-v1/model-weights-01.zip",
+      "target_url_after_release": "https://github.com/Omkadam01/AI-Restoration-Studio/releases/download/v2.0.0/model-weights-01.zip",
+      "status": "verified_available_in_upstream_release",
+      "verified_at_utc": "2026-12-30T02:15:00Z",
+      "extract_to": "models/"
+    },
+    {
+      "filename": "model-weights-02.zip",
+      "size_bytes": 638524042,
+      "sha256": "c9344977cf38ac7bf42805076e031eac096cdf0fb83e8b020717f353fd0c54d3",
+      "file_count_documented": 13,
+      "url": "https://github.com/ArviZuko/Inspector-AI-Industrial-Defect-Detection-and-Restoration/releases/download/project-assets-v1/model-weights-02.zip",
+      "target_url_after_release": "https://github.com/Omkadam01/AI-Restoration-Studio/releases/download/v2.0.0/model-weights-02.zip",
+      "status": "verified_available_in_upstream_release",
+      "verified_at_utc": "2026-12-30T02:15:00Z",
+      "extract_to": "models/"
+    }
+  ],
+  "runtime_checkpoints_documented": {
+    "total": 22,
+    "restoration": {
+      "count": 3,
+      "expected_paths": [
+        "models/restoration/MIRNet_v2_weights.pth",
+        "models/restoration/MPRNet_weights.pth",
+        "models/restoration/NAFNet_weights.pth"
+      ]
+    },
+    "super_resolution": {
+      "count": 4,
+      "expected_paths": [
+        "models/super_resolution/ESRGAN_weights.pth",
+        "models/super_resolution/RCAN_weights.pth",
+        "models/super_resolution/SRCNN_weights.pth",
+        "models/super_resolution/SwinIR_weights.pth"
+      ]
+    },
+    "defect_detection": {
+      "count": 15,
+      "note": "Four defect categories (Blowhole, Crack, Fray, Break) across SegFormer, DeepLabV3+, HRNet, and U-Net++. Per upstream documentation, U-Net++ Blowhole checkpoint is absent (4 x 4 - 1 = 15).",
+      "expected_directories": [
+        "models/Blowhole/",
+        "models/crack/",
+        "models/fray/",
+        "models/break/"
+      ]
+    }
+  },
+  "historical_v1_checkpoints_in_git_lfs_history": [
+    "Models/Final_Selected_Models/EDSR/EDSR_weights.pth",
+    "Models/Final_Selected_Models/Restormer/Restormer_weights.pth",
+    "Models/Restoration_Models/MIRNet_v2/MIRNet_v2_weights.pth",
+    "Models/Restoration_Models/MPRNet/MPRNet_weights.pth",
+    "Models/Restoration_Models/NAFNet/NAFNet_weights.pth",
+    "Models/Super_Resolution_Models/ESRGAN/ESRGAN_weights.pth",
+    "Models/Super_Resolution_Models/RCAN/RCAN_weights.pth",
+    "Models/Super_Resolution_Models/SRCNN/SRCNN_weights.pth",
+    "Models/Super_Resolution_Models/SwinIR/SwinIR_weights.pth"
+  ],
+  "windows_binaries_upstream": [
+    {
+      "filename": "Inspectra-AI-app.exe",
+      "target_filename_after_rebuild": "AI-Restoration-Studio-v2.0.0-Windows.exe",
+      "size_bytes": 1244869940,
+      "sha256": "73c84167226ef37eef87bffe6ae1c7c0a763d38f6cbf873af391cc4f459de3ee",
+      "status": "verified_available_in_upstream_release_not_executed"
+    },
+    {
+      "filename": "Inspectra-AI-installer.exe",
+      "target_filename_after_rebuild": "AI-Restoration-Studio-v2.0.0-Setup.exe",
+      "size_bytes": 1247711693,
+      "sha256": "26f46b74c606ab0d1ad5e2c7b6f85528fcb7a2a0cf611d3f6609ba98d5b9d9d1",
+      "status": "verified_available_in_upstream_release_not_executed"
+    }
+  ]
+}
