@@ -3132,7 +3132,7 @@ def discover_models():
 
     specifications = list(DEFAULT_MODELS)
 
-    registry_path = ROOT / "model_registry.json"
+    registry_path = REPO_ROOT / "model_registry.json"
 
     if registry_path.exists():
         with open(
@@ -3148,7 +3148,7 @@ def discover_models():
     for item in specifications:
 
         spec = dict(item)
-        path = ROOT / spec["file"]
+        path = REPO_ROOT / spec["file"]
 
         resolved = path.resolve()
 
@@ -3196,7 +3196,7 @@ def discover_models():
                 "architecture": architecture,
                 "defect": defect,
                 "file": path.relative_to(
-                    ROOT
+                    REPO_ROOT
                 ).as_posix(),
                 "exists": True,
                 "supported": (
@@ -3523,7 +3523,7 @@ def build_model(spec, state=None):
 
 def load_model(spec):
 
-    path = ROOT / spec["file"]
+    path = REPO_ROOT / spec["file"]
 
     if not path.is_file():
 
