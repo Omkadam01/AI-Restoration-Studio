@@ -43,3 +43,6 @@ models/**/*.onnx
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Downloaded release cache
+.asset_cache/

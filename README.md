@@ -22,12 +22,11 @@ Automated and semi-automated optical inspection on assembly lines frequently enc
 
 ## Application Screenshots
 
-| Inspection Workspace | Processing & Results |
+| Ready Workspace (22 Models Loaded) | Real-Image Inspection (MPRNet + SRCNN 2×) |
 | --- | --- |
-| ![AI Restoration Studio Screenshot 1](assets/screenshots/app_screenshot_01.png) | ![AI Restoration Studio Screenshot 2](assets/screenshots/app_screenshot_02.png) |
-| ![AI Restoration Studio Screenshot 3](assets/screenshots/app_screenshot_03.png) | ![AI Restoration Studio Screenshot 4](assets/screenshots/app_screenshot_04.png) |
+| ![AI Restoration Studio v2.0 Ready Workspace](assets/screenshots/v2_workspace_ready.png) | ![AI Restoration Studio v2.0 Inspection Results](assets/screenshots/v2_inspection_results.png) |
 
-> Note: Screenshots shown above were captured from the consolidated desktop interface prior to final v2.0 window-title rebranding.
+> Screenshots captured natively on Windows with **AI Restoration Studio v2.0** running from source against all 22 verified runtime checkpoints.
 
 ## System Architecture
 

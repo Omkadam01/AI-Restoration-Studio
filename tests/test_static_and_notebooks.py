@@ -78,7 +78,7 @@ def check_secrets() -> list[str]:
     for fp in sorted(REPO_ROOT.rglob("*")):
         if not fp.is_file() or fp.suffix.lower() not in exts or fp.stat().st_size > 20_000_000:
             continue
-        if ".git" in fp.parts:
+        if any(skip in fp.parts for skip in (".git", ".venv", ".asset_cache", "build", "dist")):
             continue
         text = fp.read_text(encoding="utf-8", errors="ignore")
         for label, pat in SECRET_PATTERNS:
