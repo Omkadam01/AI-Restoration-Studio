@@ -3,17 +3,17 @@
   "project": "AI Restoration Studio v2.0",
   "release_tag_target": "v2.0.0",
   "upstream_asset_source": "https://github.com/ArviZuko/Inspector-AI-Industrial-Defect-Detection-and-Restoration/releases/tag/project-assets-v1",
-  "authorization_status": "pending_confirmation_for_public_redistribution",
+  "authorization_status": "confirmed_by_owner_2026-12-30",
   "archives": [
     {
       "filename": "model-weights-01.zip",
       "size_bytes": 1389784168,
       "sha256": "864e220644c7e8ab1b18fd986df54db681a8b24c221deabc9947511c6fc0da97",
       "file_count_documented": 31,
-      "url": "https://github.com/ArviZuko/Inspector-AI-Industrial-Defect-Detection-and-Restoration/releases/download/project-assets-v1/model-weights-01.zip",
-      "target_url_after_release": "https://github.com/Omkadam01/AI-Restoration-Studio/releases/download/v2.0.0/model-weights-01.zip",
-      "status": "verified_available_in_upstream_release",
-      "verified_at_utc": "2026-12-30T02:15:00Z",
+      "url": "https://github.com/Omkadam01/AI-Restoration-Studio/releases/download/v2.0.0/model-weights-01.zip",
+      "upstream_source_url": "https://github.com/ArviZuko/Inspector-AI-Industrial-Defect-Detection-and-Restoration/releases/download/project-assets-v1/model-weights-01.zip",
+      "status": "verified_sha256_v2.0.0",
+      "verified_at_utc": "2026-12-30T13:18:00Z",
       "extract_to": "models/"
     },
     {
@@ -21,10 +21,10 @@
       "size_bytes": 638524042,
       "sha256": "c9344977cf38ac7bf42805076e031eac096cdf0fb83e8b020717f353fd0c54d3",
       "file_count_documented": 13,
-      "url": "https://github.com/ArviZuko/Inspector-AI-Industrial-Defect-Detection-and-Restoration/releases/download/project-assets-v1/model-weights-02.zip",
-      "target_url_after_release": "https://github.com/Omkadam01/AI-Restoration-Studio/releases/download/v2.0.0/model-weights-02.zip",
-      "status": "verified_available_in_upstream_release",
-      "verified_at_utc": "2026-12-30T02:15:00Z",
+      "url": "https://github.com/Omkadam01/AI-Restoration-Studio/releases/download/v2.0.0/model-weights-02.zip",
+      "upstream_source_url": "https://github.com/ArviZuko/Inspector-AI-Industrial-Defect-Detection-and-Restoration/releases/download/project-assets-v1/model-weights-02.zip",
+      "status": "verified_sha256_v2.0.0",
+      "verified_at_utc": "2026-12-30T13:18:00Z",
       "extract_to": "models/"
     }
   ],
@@ -69,20 +69,20 @@
     "Models/Super_Resolution_Models/SRCNN/SRCNN_weights.pth",
     "Models/Super_Resolution_Models/SwinIR/SwinIR_weights.pth"
   ],
-  "windows_binaries_upstream": [
+  "windows_binaries_v2_release": [
     {
-      "filename": "Inspectra-AI-app.exe",
-      "target_filename_after_rebuild": "AI-Restoration-Studio-v2.0.0-Windows.exe",
-      "size_bytes": 1244869940,
-      "sha256": "73c84167226ef37eef87bffe6ae1c7c0a763d38f6cbf873af391cc4f459de3ee",
-      "status": "verified_available_in_upstream_release_not_executed"
+      "filename": "AI-Restoration-Studio-v2.0.0-Windows.exe",
+      "size_bytes": 1175943899,
+      "sha256": "52f1da7ad73eb545c0fec19ba1937462326dce0855670b9a0942596e4aa906d7",
+      "url": "https://github.com/Omkadam01/AI-Restoration-Studio/releases/download/v2.0.0/AI-Restoration-Studio-v2.0.0-Windows.exe",
+      "status": "built_and_verified_self_test_22_of_22"
     },
     {
-      "filename": "Inspectra-AI-installer.exe",
-      "target_filename_after_rebuild": "AI-Restoration-Studio-v2.0.0-Setup.exe",
-      "size_bytes": 1247711693,
-      "sha256": "26f46b74c606ab0d1ad5e2c7b6f85528fcb7a2a0cf611d3f6609ba98d5b9d9d1",
-      "status": "verified_available_in_upstream_release_not_executed"
+      "filename": "AI-Restoration-Studio-v2.0.0-Setup.exe",
+      "size_bytes": 1175520383,
+      "sha256": "e39b487a1962aabf544d7ffd36a88747d810971c61272eb3b7d4efbbe5046fcb",
+      "url": "https://github.com/Omkadam01/AI-Restoration-Studio/releases/download/v2.0.0/AI-Restoration-Studio-v2.0.0-Setup.exe",
+      "status": "built_and_verified_install_selftest_uninstall"
     }
   ]
 }
