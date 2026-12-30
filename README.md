@@ -85,7 +85,14 @@ See [docs/INSTALLATION.md](docs/INSTALLATION.md) for manual steps, CUDA notes, a
 
 ## Windows Application and Installer Downloads
 
-Large binaries and model checkpoint archives are distributed via GitHub Releases rather than committed to ordinary Git history. See [docs/DOWNLOADS.md](docs/DOWNLOADS.md) and [models/manifest.json](models/manifest.json) for byte sizes, SHA-256 checksums, and current release status.
+Prebuilt Windows 10/11 x64 binaries (rebuilt from source with all 22 runtime checkpoints bundled) and model archives are published on the [v2.0.0 GitHub Release](https://github.com/Omkadam01/AI-Restoration-Studio/releases/tag/v2.0.0):
+
+- **Windows Installer (recommended, per-user, no admin required)**: [AI-Restoration-Studio-v2.0.0-Setup.exe](https://github.com/Omkadam01/AI-Restoration-Studio/releases/download/v2.0.0/AI-Restoration-Studio-v2.0.0-Setup.exe) (1,121.06 MiB)
+- **Standalone Portable Executable**: [AI-Restoration-Studio-v2.0.0-Windows.exe](https://github.com/Omkadam01/AI-Restoration-Studio/releases/download/v2.0.0/AI-Restoration-Studio-v2.0.0-Windows.exe) (1,121.47 MiB)
+- **Model Archives**: [model-weights-01.zip](https://github.com/Omkadam01/AI-Restoration-Studio/releases/download/v2.0.0/model-weights-01.zip) (1,325.40 MiB) · [model-weights-02.zip](https://github.com/Omkadam01/AI-Restoration-Studio/releases/download/v2.0.0/model-weights-02.zip) (608.94 MiB)
+- **Checksums**: [SHA256SUMS.txt](https://github.com/Omkadam01/AI-Restoration-Studio/releases/download/v2.0.0/SHA256SUMS.txt)
+
+See [docs/DOWNLOADS.md](docs/DOWNLOADS.md) and [models/manifest.json](models/manifest.json) for full SHA-256 verification details.
 
 ## Dataset Availability
 
@@ -155,7 +162,8 @@ AI-Restoration-Studio/
 - Automatic model selection uses **SSIM** (when an aligned clean reference is provided) or **BRISQUE** (no-reference perceptual estimate) for restoration/SR, and **area-weighted detected-region confidence** for defect detection. These are heuristic rankings, **not** calibrated accuracy guarantees against ground truth.
 - Manual inspection decisions (**Accepted**, **Rejected**, **Needs Review**) are human inputs and are not inferred automatically.
 - This is an interactive workstation inspection tool; no PLC trigger, conveyor integration, or guaranteed line-rate throughput is provided.
-- Rebuilding the standalone Windows EXE/installer requires a Python 3.10 x64 Windows environment with the downloaded model checkpoints and Inno Setup 6.
+- At a `1400×860` window size, the left-sidebar **DEFECT TYPES TO FIND** list box can slightly overlap with the **CHOOSE ALL / CLEAR ALL** buttons; maximizing the window on 1080p+ displays resolves the layout spacing.
+- Seven upstream restoration/super-resolution dataset archives are unavailable; see [docs/DATASETS.md](docs/DATASETS.md).
 
 ## Technical Documentation
 

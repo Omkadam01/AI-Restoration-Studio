@@ -131,7 +131,7 @@ def main() -> int:
     parser.add_argument("--manifest", type=Path, default=MANIFEST_PATH, help="Path to models/manifest.json")
     parser.add_argument("--force", action="store_true", help="Re-download and overwrite existing files")
     parser.add_argument("--verify-only", action="store_true", help="Only verify already-downloaded archives and checkpoints")
-    parser.add_argument("--use-target-url", action="store_true", help="Use v2.0.0 release target URLs instead of upstream URLs")
+    parser.add_argument("--use-upstream-url", action="store_true", help="Use upstream archive URLs instead of v2.0.0 release URLs")
     args = parser.parse_args()
 
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
@@ -143,7 +143,7 @@ def main() -> int:
             filename = entry["filename"]
             expected_sha = entry["sha256"].lower()
             expected_size = entry.get("size_bytes")
-            url = entry["target_url_after_release"] if args.use_target_url else entry["url"]
+            url = entry["upstream_source_url"] if args.use_upstream_url else entry["url"]
             dest = CACHE_DIR / filename
 
             need_download = args.force or not dest.exists()
