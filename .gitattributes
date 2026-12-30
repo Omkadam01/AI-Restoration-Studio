@@ -1,3 +1,6 @@
+# Preserve Git LFS tracking for historical v1.0 objects in repository history.
+# v2.0 model checkpoints and Windows binaries are distributed via GitHub Releases,
+# not committed as new Git LFS objects.
 *.pth filter=lfs diff=lfs merge=lfs -text
 *.pt filter=lfs diff=lfs merge=lfs -text
 *.ckpt filter=lfs diff=lfs merge=lfs -text

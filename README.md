@@ -1,227 +1,181 @@
-# AI Restoration Studio
+# AI Restoration Studio v2.0
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-Research%20Pipeline-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![Windows](https://img.shields.io/badge/Windows-Desktop%20Application-0078D4?logo=windows&logoColor=white)](#windows-application)
-[![GitHub](https://img.shields.io/badge/GitHub-Publication%20Ready-181717?logo=github)](#repository-notes)
-[![Research Project](https://img.shields.io/badge/Research-Image%20Restoration-1F6FEB)](#citation)
+**AI-Powered Industrial Defect Detection, Image Restoration and Super-Resolution**
 
-**AI Restoration Studio** is a research and engineering platform for restoring degraded grayscale microscopy and semiconductor images. It combines a same-resolution restoration stage with 2× super-resolution, and provides trained checkpoints, reproducible notebooks, reference-based evaluation, benchmark artifacts, and a Windows desktop interface.
+A standalone Windows desktop application (PyQt6 + PyTorch) for industrial visual inspection that integrates image restoration, 2× super-resolution, four-class defect segmentation, quality metric estimation, manual inspector decisions, SQLite-backed batch tracking, and automated two-page PDF batch summary reporting.
 
-> **Release policy:** the raw dataset ZIP and standalone Windows EXE are distributed externally. They must not be committed to the public GitHub repository.
+---
 
-## Project highlights
+## Industrial Problem Statement
 
-- Fixed, reproducible **Restormer → EDSR ×2** deployment pipeline.
-- PyQt6 desktop application for image selection, restoration, comparison, and saving.
-- Command-line inference for denoising, super-resolution, and full-pipeline execution.
-- Nine retained model experiments spanning CNN, attention, GAN, and transformer families.
-- Model checkpoints, notebooks, benchmark histories, metrics, and qualitative comparisons.
-- Dataset audit, 34-page technical report, and project presentation.
-- Tiled inference designed to control memory use on large microscopy images.
+Automated and semi-automated optical inspection on assembly lines frequently encounters degraded imagery caused by motion blur, sensor noise, low illumination, and insufficient spatial resolution. Running defect segmentation directly on degraded frames can miss fine surface flaws such as hairline cracks, blowholes, frays, and edge breaks. AI Restoration Studio v2.0 provides a single reproducible workstation workflow that restores degraded imagery, applies optional 2× super-resolution, runs multi-architecture defect segmentation with interactive filtering, and produces auditable batch summary reports.
 
-## Problem statement
+## Main Functionality
 
-Microscopy and semiconductor imagery may contain acquisition noise, contrast degradation, optical distortion, and insufficient spatial resolution. These defects can obscure fine edges and structural detail needed for visual inspection and downstream analysis. AI Restoration Studio provides a controlled two-stage workflow that first restores an image at its original resolution and then produces a 2× reconstruction.
+- **Image Restoration**: MIRNet-v2, MPRNet, and NAFNet with automatic model selection, manual selection, or stage bypass.
+- **2× Super-Resolution**: ESRGAN, RCAN, SRCNN, and SwinIR with automatic model selection, manual selection, or stage bypass.
+- **Industrial Defect Detection**: SegFormer, DeepLabV3+, custom HRNet, and U-Net++ across four defect classes (**Blowhole**, **Crack**, **Fray**, **Break**).
+- **Interactive Desktop UI**: Image upload, camera capture, synchronized 4-panel views (original, restored, super-resolved, combined defect overlay), zoom/pan, defect legend filtering, and model refresh.
+- **Quality Metrics & References**: PSNR, SSIM, MSE, MAE (with aligned clean reference), BRISQUE (embedded SVM, no `opencv-contrib-python` required), sharpness, entropy, contrast, and per-stage latency.
+- **Batch Management & Reporting**: Worker ID, batch number, product ID, sample capacity enforcement, re-inspection without duplicate counting, automatic batch rollover, manual inspector decisions (**Accepted**, **Rejected**, **Needs Review**), SQLite persistence, and automated two-page PDF batch summary reports.
+- **Hardware & Self-Test**: CPU inference with automatic CUDA detection when available, plus built-in `--self-test` smoke verification.
 
-The project is a research tool. Restored detail must be interpreted carefully because learned models can suppress real features or introduce plausible-looking artifacts.
+## Application Screenshots
 
-## Features
+| Ready Workspace (22 Models Loaded) | Real-Image Inspection (MPRNet + SRCNN 2×) |
+| --- | --- |
+| ![AI Restoration Studio v2.0 Ready Workspace](assets/screenshots/v2_workspace_ready.png) | ![AI Restoration Studio v2.0 Inspection Results](assets/screenshots/v2_inspection_results.png) |
 
-- Still-image restoration through a graphical Windows application.
-- Restormer-based same-resolution denoising and restoration.
-- EDSR-based 2× super-resolution.
-- Side-by-side input, restored, and super-resolved previews.
-- CPU execution and automatic CUDA use when a compatible PyTorch build is available.
-- Reproducible CLI modes: `denoise`, `sr`, and `full`.
-- Optional PSNR, SSIM, MAE, MSE, and RMSE calculation when matching ground truth is supplied.
-- Per-image metrics, summary JSON, restored PNG outputs, training curves, and visual comparisons.
+> Screenshots captured natively on Windows with **AI Restoration Studio v2.0** running from source against all 22 verified runtime checkpoints.
 
-## Dataset
-
-The **AI Restoration Studio Dual Restoration Dataset** supports two paired learning tasks:
-
-1. **Same-resolution restoration:** degraded 1024×768 input → clean 1024×768 target.
-2. **2× super-resolution:** 512×384 low-resolution input → 1024×768 high-resolution target.
-
-The retained dataset documentation records 4,158 paired source images with a shared source-level split of 2,910 training, 831 validation, and 417 test samples. Legacy archive identifiers are documented only where needed for reproducibility.
-
-### Dataset download
-
-**Kaggle Dataset:** [https://www.kaggle.com/datasets/omkadam05/semicon-v2-dual-dataset](https://www.kaggle.com/datasets/omkadam05/semicon-v2-dual-dataset)
-
-> Due to GitHub storage limitations, the complete dataset is distributed externally. Download the full dataset using the Kaggle link above. Do not commit the approximately 7 GB dataset ZIP.
-
-See the [Dataset guide](Dataset/README.md) and [dataset audit documentation](Dataset/Report/README.md).
-
-## Restoration pipeline
+## System Architecture
 
 ```mermaid
 flowchart LR
-    A[Degraded input image] --> B[Load and normalize]
-    B --> C[Restormer restoration]
-    C --> D[Restored image at native resolution]
-    D --> E[EDSR 2× super-resolution]
-    E --> F[Enhanced output]
-    F --> G[Preview, save, or evaluate]
+    A["Input Image / Camera Capture"] --> B["Restoration Stage (Optional)<br/>MIRNet-v2 | MPRNet | NAFNet"]
+    B --> C["2x Super-Resolution (Optional)<br/>ESRGAN | RCAN | SRCNN | SwinIR"]
+    C --> D["Defect Detection (Multi-Class)<br/>SegFormer | DeepLabV3+ | HRNet | U-Net++"]
+    D --> E["Interactive UI Overlay & Filters<br/>Blowhole | Crack | Fray | Break"]
+    E --> F["Manual Decision & SQLite Storage<br/>Accepted | Rejected | Needs Review"]
+    F --> G["Two-Page PDF Batch Summary"]
 ```
 
-The desktop application and evaluation utility use the final checkpoints in `Models/Final_Selected_Models/`. Tiled prediction with overlap reduces boundary artifacts and controls memory consumption.
+For full component details, automatic model-selection rules, and storage layout, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Models used
+## Model Catalog
 
-| Model | Task | Repository role |
-|---|---|---|
-| Restormer | Same-resolution restoration | Final selected restoration stage |
-| EDSR | 2× super-resolution | Final selected super-resolution stage |
-| MIRNet-v2 | Restoration | Multi-scale benchmark |
-| MPRNet | Restoration | Multi-stage benchmark |
-| NAFNet | Restoration | Efficient restoration benchmark |
-| SRCNN | Super-resolution | Lightweight CNN baseline |
-| RCAN | Super-resolution | Channel-attention benchmark |
-| ESRGAN | Super-resolution | Perceptual/GAN benchmark |
-| SwinIR | Super-resolution | Transformer benchmark |
+- **Runtime application checkpoints (22 documented)**: 3 restoration, 4 super-resolution, and 15 defect-detection checkpoints (U-Net++ Blowhole checkpoint is not present in the runtime collection).
+- **Research notebooks preserved (29 unique experiment files across v1.0 and v2.0)**:
+  - **Restoration**: Restormer (v1.0), MIRNet-v2, MPRNet, NAFNet.
+  - **Super-Resolution**: EDSR (v1.0), ESRGAN, RCAN, SRCNN, SwinIR.
+  - **Defect Detection**: SegFormer, DeepLabV3+, HRNet, U-Net++, plus separate research-only **U-Net** and **Attention U-Net** notebooks.
 
-Checkpoint details and Git LFS guidance are provided in [Models/README.md](Models/README.md).
+U-Net and Attention U-Net are research notebooks and are **not** deployed runtime models. Restormer and EDSR remain preserved from v1.0 for historical reproducibility. See [docs/MODEL_CATALOG.md](docs/MODEL_CATALOG.md) for the complete table.
 
-## Desktop application
+## Industrial Inspection Workflow
 
-The PyQt6 application loads the final Restormer and EDSR checkpoints, accepts an input image, performs the two restoration stages, displays the results, and allows the processed output to be saved.
+1. Enter **Worker ID**, **Batch Number**, **Product ID**, and a positive **Samples in Batch** capacity.
+2. Choose automatic selection, a specific model, or skip for restoration and super-resolution.
+3. Select defect classes and choose automatic selection or a single detection architecture family.
+4. Upload an image or capture from a connected camera, then click **Run Inspection**.
+5. Inspect all four panels with zoom, pan, and legend filters.
+6. Record a **manual** decision (**Accepted**, **Rejected**, or **Needs Review**). Decisions are never auto-assigned by model scores.
+7. Export the two-page batch summary via **Save Report** or wait for automatic export upon batch rollover.
 
-### Windows application
+## Installation from Source
 
-**EXE download:** [https://drive.google.com/file/d/1CiFsCKxAI3z7dHr7MzV6Pxut9kp8Anh7/view?usp=sharing](https://drive.google.com/file/d/1CiFsCKxAI3z7dHr7MzV6Pxut9kp8Anh7/view?usp=sharing)
-
-> The standalone Windows application is distributed separately because of its size. Download the latest executable using the Google Drive link above.
-
-Detailed setup and usage instructions are available in [App/README.md](App/README.md).
-
-## Installation from source
-
-Python 3.10 or newer is recommended.
+Tested target environment: **Python 3.10.20, 64-bit, Windows**.
 
 ```powershell
-git clone <repository-url>
-cd AI-Restoration-Studio
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python "App\Source Codepp.py"
+# Automated setup (creates .venv and installs pinned runtime dependencies)
+.\scripts\setup.ps1
+
+# Download and verify model checkpoints into models/
+.\.venv\Scripts\python.exe scripts\download_models.py
+.\.venv\Scripts\python.exe scripts\verify_assets.py
+
+# Launch desktop application
+.\.venv\Scripts\python.exe src\app.py
+
+# Run built-in smoke self-test (offscreen Qt)
+.\.venv\Scripts\python.exe src\app.py --self-test source-self-test.json
 ```
 
-For GPU acceleration, install the PyTorch build appropriate for the local CUDA environment before installing the remaining requirements.
+See [docs/INSTALLATION.md](docs/INSTALLATION.md) for manual steps, CUDA notes, and troubleshooting.
 
-## How to reproduce results
+## Windows Application and Installer Downloads
 
-1. Download and extract the dataset outside the repository.
-2. Preserve the documented source-level train/validation/test split.
-3. Install the dependencies and ensure Git LFS checkpoints are available.
-4. Run the final pipeline:
+Prebuilt Windows 10/11 x64 binaries (rebuilt from source with all 22 runtime checkpoints bundled) and model archives are published on the [v2.0.0 GitHub Release](https://github.com/Omkadam01/AI-Restoration-Studio/releases/tag/v2.0.0):
 
-```powershell
-python Evaluation\inference.py --input sample.png --mode full --output-dir inference_outputs
-```
+- **Windows Installer (recommended, per-user, no admin required)**: [AI-Restoration-Studio-v2.0.0-Setup.exe](https://github.com/Omkadam01/AI-Restoration-Studio/releases/download/v2.0.0/AI-Restoration-Studio-v2.0.0-Setup.exe) (1,121.06 MiB)
+- **Standalone Portable Executable**: [AI-Restoration-Studio-v2.0.0-Windows.exe](https://github.com/Omkadam01/AI-Restoration-Studio/releases/download/v2.0.0/AI-Restoration-Studio-v2.0.0-Windows.exe) (1,121.47 MiB)
+- **Model Archives**: [model-weights-01.zip](https://github.com/Omkadam01/AI-Restoration-Studio/releases/download/v2.0.0/model-weights-01.zip) (1,325.40 MiB) · [model-weights-02.zip](https://github.com/Omkadam01/AI-Restoration-Studio/releases/download/v2.0.0/model-weights-02.zip) (608.94 MiB)
+- **Checksums**: [SHA256SUMS.txt](https://github.com/Omkadam01/AI-Restoration-Studio/releases/download/v2.0.0/SHA256SUMS.txt)
 
-Run an individual stage:
+See [docs/DOWNLOADS.md](docs/DOWNLOADS.md) and [models/manifest.json](models/manifest.json) for full SHA-256 verification details.
 
-```powershell
-python Evaluation\inference.py --input noisy_images --mode denoise
-python Evaluation\inference.py --input low_resolution_images --mode sr
-```
+## Dataset Availability
 
-Calculate reference metrics only when aligned ground truth is available:
+- **Included in Git**: Four-class industrial defect detection dataset (`Blowhole`, `Crack`, `Fray`, `Break`) in COCO format under `datasets/defect_detection/`.
+- **Original v1.0 restoration dataset (external)**: [SEMICON v2 Dual Dataset on Kaggle](https://www.kaggle.com/datasets/omkadam05/semicon-v2-dual-dataset).
+- **Unavailable upstream archives**: Seven restoration/super-resolution ZIP archives referenced in upstream documentation were not present in the inspected release or local backups.
 
-```powershell
-python Evaluation\inference.py --input test_inputs --ground-truth test_targets --mode full
-```
+See [docs/DATASETS.md](docs/DATASETS.md) and [datasets/manifest.json](datasets/manifest.json) for full details.
 
-See [Evaluation/README.md](Evaluation/README.md) for input matching and interpretation guidance.
+## Research and Benchmark Results
 
-## Repository structure
+Historical v1.0 results (9 restoration/SR models, including Restormer and EDSR) and v2.0 application model CSVs are preserved separately under `benchmarks/`. Because evaluation schemas and splits differ across notebooks (for example, `ESRGAN`/`RCAN` report LPIPS and `ms_per_image`, whereas `MIRNet_v2`/`MPRNet`/`NAFNet`/`SRCNN` report NIQE/BRISQUE/PIQE/FSIM), results are **not** presented as directly interchangeable. See [docs/RESULTS.md](docs/RESULTS.md) for recorded metrics and methodological caveats.
+
+## Repository Structure
 
 ```text
 AI-Restoration-Studio/
 ├── README.md
+├── CHANGELOG.md
 ├── requirements.txt
-├── App/
+├── requirements-build.txt
+├── .gitignore
+├── .gitattributes
+├── src/
+│   ├── app.py                     # Consolidated desktop application (v2.0)
+│   └── assets/                    # Application icons and branding assets
+├── models/
 │   ├── README.md
-│   ├── EXE/                    # Local/external standalone build; exclude from public Git
-│   ├── Installer/              # Compiled Windows installer
-│   ├── ISS/                    # Inno Setup definition
-│   └── Source Code/            # PyQt6 application and assets
-├── Models/
+│   └── manifest.json              # Release archives, checksums, expected layout
+├── research/
+│   ├── restoration/               # Restormer, MIRNet-v2, MPRNet, NAFNet notebooks
+│   ├── super_resolution/          # EDSR, ESRGAN, RCAN, SRCNN, SwinIR notebooks
+│   ├── defect_detection/          # SegFormer, DeepLabV3+, HRNet, U-Net++, U-Net, Attention U-Net
+│   └── evaluation/                # Preserved v1.0 evaluation CLI utilities
+├── datasets/
 │   ├── README.md
-│   ├── Final_Selected_Models/  # Deployed Restormer and EDSR
-│   ├── Restoration_Models/     # MIRNet-v2, MPRNet, NAFNet
-│   └── Super_Resolution_Models/# SRCNN, EDSR, RCAN, ESRGAN, SwinIR
-├── Evaluation/                 # Reproducible inference and reference metrics
-├── Dataset/                    # Metadata and audit; raw ZIP excluded from GitHub
-├── Outputs/                    # Benchmarks, plots, examples, and demonstration video
-└── Documentation/
-    ├── Comprehensive_Document/ # Technical report
-    └── PPT/                    # Presentation
+│   ├── manifest.json
+│   └── defect_detection/          # 4-class COCO dataset (train/valid/test)
+├── benchmarks/
+│   ├── restoration/               # CSV metrics, training histories, plots
+│   ├── super_resolution/          # CSV metrics, training histories, plots
+│   └── defect_detection/
+├── scripts/
+│   ├── download_models.py         # HTTPS, retry, SHA-256, zip-slip-safe extractor
+│   ├── verify_assets.py           # Local checkpoint & dataset verifier
+│   └── setup.ps1                  # Windows venv setup script
+├── packaging/
+│   ├── pyinstaller/               # Spec file and custom hooks (relative paths)
+│   └── installer/                 # Inno Setup 6 script (per-user install)
+├── tests/
+│   └── test_static_and_notebooks.py
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── USER_GUIDE.md
+│   ├── INSTALLATION.md
+│   ├── MODEL_CATALOG.md
+│   ├── DATASETS.md
+│   ├── RESULTS.md
+│   ├── DOWNLOADS.md
+│   └── archive/                   # Preserved historical v1.0 & upstream docs
+└── assets/
+    └── screenshots/
 ```
 
-## Results and outputs
+## Limitations
 
-The repository retains model-specific histories, aggregate result tables, per-image metrics, training curves, prediction grids, and labelled test comparisons. Metrics from independently authored notebooks should be compared only after confirming equivalent preprocessing, crop, border, and metric settings.
+- Automatic model selection uses **SSIM** (when an aligned clean reference is provided) or **BRISQUE** (no-reference perceptual estimate) for restoration/SR, and **area-weighted detected-region confidence** for defect detection. These are heuristic rankings, **not** calibrated accuracy guarantees against ground truth.
+- Manual inspection decisions (**Accepted**, **Rejected**, **Needs Review**) are human inputs and are not inferred automatically.
+- This is an interactive workstation inspection tool; no PLC trigger, conveyor integration, or guaranteed line-rate throughput is provided.
+- At a `1400×860` window size, the left-sidebar **DEFECT TYPES TO FIND** list box can slightly overlap with the **CHOOSE ALL / CLEAR ALL** buttons; maximizing the window on 1080p+ displays resolves the layout spacing.
+- Seven upstream restoration/super-resolution dataset archives are unavailable; see [docs/DATASETS.md](docs/DATASETS.md).
 
-### Example comparisons
+## Technical Documentation
 
-**Restormer restoration**
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [Installation Guide](docs/INSTALLATION.md)
+- [User Guide](docs/USER_GUIDE.md)
+- [Model Catalog](docs/MODEL_CATALOG.md)
+- [Datasets & Availability](docs/DATASETS.md)
+- [Benchmark Results](docs/RESULTS.md)
+- [Downloads & Checksums](docs/DOWNLOADS.md)
 
-![Restormer test comparison](Outputs/Output_Imgs/Test_Outputs/Restormer_test_comparison.png)
+## Version History
 
-**EDSR 2× super-resolution**
-
-![EDSR test comparison](Outputs/Output_Imgs/Test_Outputs/EDSR_test_comparison.png)
-
-Browse the full [Outputs guide](Outputs/README.md).
-
-## Documentation
-
-- [Documentation index](Documentation/README.md)
-- [Comprehensive project report](Documentation/Comprehensive_Document/Final_Project_Report.pdf)
-- [Project presentation](Documentation/PPT/AI_Restoration_Studio_Project_Presentation.pptx)
-- [Dataset audit report](Dataset/Report/Dataset_Audit_Report.pdf)
-
-## Repository notes
-
-- Large model files are tracked using **Git LFS**.
-- The raw dataset ZIP is intentionally excluded from the public repository.
-- The standalone EXE is distributed through Google Drive.
-- The repository contains source code, documentation, screenshots, benchmarks, reports, notebooks, and reproducibility resources.
-- Empty local folders are not guaranteed to appear in Git because Git tracks files, not directories.
-
-## Future scope
-
-- Harmonize all model evaluations under one immutable test protocol.
-- Add memory, latency, and throughput benchmarks across CPU and GPU targets.
-- Evaluate domain shift across microscopy devices, materials, and acquisition conditions.
-- Add uncertainty and failure-case reporting for restored features.
-- Provide signed Windows releases and automated integrity checks.
-- Add continuous integration for source syntax, inference smoke tests, and documentation links.
-
-## Citation
-
-If this repository supports your work, cite the software and the exact release or commit used:
-
-```bibtex
-@software{ai_restoration_studio_2026,
-  title  = {AI Restoration Studio},
-  author = {AI Restoration Studio Contributors},
-  year   = {2026},
-  note   = {Image restoration and 2x super-resolution research software}
-}
-```
-
-Also cite the original publications for any model architecture used in derived research.
-
-## License
-
-A project-level `LICENSE` file is not currently included. Until an explicit license is added, the repository should not be interpreted as granting permission to copy, modify, or redistribute its contents. Before public release, select a license compatible with the dataset terms, model implementations, checkpoints, and third-party dependencies.
-
-## Acknowledgements
-
-This project builds on the PyTorch, PyQt6, OpenCV, Pillow, NumPy, and scikit-image ecosystems and on the research communities behind Restormer, EDSR, MIRNet-v2, MPRNet, NAFNet, SRCNN, RCAN, ESRGAN, and SwinIR. Source imagery provenance documented by the project includes NFFA-Europe resources; users must follow the authoritative source-data terms.
+- **v2.0.0** — Consolidated desktop industrial inspection platform integrating image restoration, 2× super-resolution, four-class defect detection, SQLite batch persistence, two-page PDF reporting, verified asset manifests, reproducible packaging configurations, and preserved v1.0 research history.
+- **v1.0.0** — Original AI Restoration Studio featuring 9 image restoration and super-resolution experiments, the Restormer → EDSR ×2 pipeline, evaluation CLI, and initial PyQt6 application.

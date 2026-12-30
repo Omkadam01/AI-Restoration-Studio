@@ -1,55 +1,48 @@
-# Python
+# Python / virtual environments
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
-.Python
-env/
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# Virtual environments
-.env
-.venv
+.venv/
 venv/
-ENV/
-env.bak/
-venv.bak/
+env/
+.pytest_cache/
+.mypy_cache/
 
-# Environment variables
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+# Build & packaging outputs
+build/
+dist/
+*.egg-info/
+packaging/pyinstaller/build/
+packaging/pyinstaller/dist/
+packaging/installer/output/
 
-# IDEs
-.idea/
+# Runtime outputs and local inspection data
+outputs/
+data/
+*.sqlite
+*.sqlite3
+*.db
+*-self-test.json
+source-self-test.json
+exe-self-test.json
+
+# Large binary assets (distributed via GitHub Releases)
+models/**/*.pth
+models/**/*.pt
+models/**/*.ckpt
+models/**/*.onnx
+*.zip
+*.tar.gz
+*.exe
+!tests/fixtures/*
+
+# IDE / OS
 .vscode/
-*.swp
-*.swo
-
-# OS generated files
+.idea/
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
 Thumbs.db
+desktop.ini
 
-# Dataset
-Dataset/SEMICON v2 Dual Dataset.zip
+# Downloaded release cache
+.asset_cache/

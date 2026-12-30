@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "project": "AI Restoration Studio v2.0",
+  "included_in_repository": [
+    {
+      "name": "Industrial Defect Detection Dataset (4 classes, COCO format)",
+      "path": "datasets/defect_detection/",
+      "classes": ["0_blowhole", "1_crack", "2_fray", "3_break"],
+      "splits": ["train", "valid", "test"],
+      "format": "COCO JSON annotations + images",
+      "source_note": "Roboflow exports preserved from enhanced project repository; verify redistribution terms before public publishing."
+    }
+  ],
+  "external_original_v1_dataset": [
+    {
+      "name": "SEMICON v2 Dual Dataset",
+      "url": "https://www.kaggle.com/datasets/omkadam05/semicon-v2-dual-dataset",
+      "status": "documented_external_kaggle_link",
+      "note": "Original v1.0 restoration dataset. Structure, splits, and image pairs must be verified before treating it as a substitute for the missing enhanced restoration archives."
+    }
+  ],
+  "unavailable_enhanced_release_archives": [
+    {"filename": "restoration-dataset-01.zip", "documented_size_mib": 1403.5, "documented_files": 2532, "status": "missing_from_release_and_local_backups"},
+    {"filename": "restoration-dataset-02.zip", "documented_size_mib": 1407.7, "documented_files": 2504, "status": "missing_from_release_and_local_backups"},
+    {"filename": "restoration-dataset-03.zip", "documented_size_mib": 1407.8, "documented_files": 2633, "status": "missing_from_release_and_local_backups"},
+    {"filename": "restoration-dataset-04.zip", "documented_size_mib": 343.5, "documented_files": 649, "status": "missing_from_release_and_local_backups"},
+    {"filename": "super-resolution-dataset-01.zip", "documented_size_mib": 1404.8, "documented_files": 2849, "status": "missing_from_release_and_local_backups"},
+    {"filename": "super-resolution-dataset-02.zip", "documented_size_mib": 1408.3, "documented_files": 4974, "status": "missing_from_release_and_local_backups"},
+    {"filename": "super-resolution-dataset-03.zip", "documented_size_mib": 68.9, "documented_files": 495, "status": "missing_from_release_and_local_backups"}
+  ]
+}
